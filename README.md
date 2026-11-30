@@ -12,7 +12,7 @@ Entry for the make.fun bounty [The Funniest Gym Excuse](https://make.fun/bounty/
 
 ## What this does
 
-`main.ts` reads the excuse from `entry.txt`, checks that it is a single line of 1–200 characters, and writes it (with no trailing newline) to `output/entry.txt`.
+`main.ts` reads the excuse from `entry.txt`, checks that it is a single line of 1–200 characters, and writes it (with no trailing newline) to `$MAKEFUN_OUTPUT_DIR/entry.txt` (`/output/entry.txt` in the grading sandbox).
 
 ## How to run
 

@@ -4,7 +4,7 @@ import { fileURLToPath } from "node:url";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const entryPath = join(here, "entry.txt");
-const outDir = join(here, "output");
+const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
 const outPath = join(outDir, "entry.txt");
 
 const raw = readFileSync(entryPath, "utf8");
@@ -30,4 +30,4 @@ if (text.length > 200) {
 
 mkdirSync(outDir, { recursive: true });
 writeFileSync(outPath, text, "utf8");
-console.log(`Entry written to output/entry.txt (${text.length} characters).`);
+console.log(`Entry written to ${outPath} (${text.length} characters).`);
